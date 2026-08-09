@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langgraph-orchestrator"
+version = "0.1.0"
+description = "LangGraph multi-agent orchestrator implementation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=1.2.10",
+  "typing_extensions>=4.7.0",
+]
+keywords = ["langgraph", "orchestrator", "agents", "workflow"]
+license = "MIT"
+authors = [
+  {name = "Copilot", email = "copilot@example.com"}
+]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+langgraph-orchestrator = "langgraph_orchestrator:main"
+
+[tool.setuptools]
+py-modules = ["langgraph_orchestrator"]
+
+[tool.setuptools.packages.find]
+include = ["agents*"]

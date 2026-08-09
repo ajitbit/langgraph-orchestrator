@@ -1,0 +1,10 @@
+services:
+  langgraph-orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ./generated:/app/generated
+    command: ["--auto-approve"]

@@ -1,0 +1,2 @@
+[console_scripts]
+langgraph-orchestrator = langgraph_orchestrator:main
