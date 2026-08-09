@@ -1,0 +1,128 @@
+Metadata-Version: 2.4
+Name: langgraph-orchestrator
+Version: 0.1.0
+Summary: LangGraph multi-agent orchestrator implementation.
+Author-email: Copilot <copilot@example.com>
+License-Expression: MIT
+Keywords: langgraph,orchestrator,agents,workflow
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: langgraph>=1.2.10
+Requires-Dist: typing_extensions>=4.7.0
+
+# LangGraph Multi-Agent Orchestrator
+
+This repository contains a LangGraph implementation of the requested multi-agent orchestration architecture.
+
+Agents are implemented as standalone packages under `agents/`:
+
+- **Orchestrator Agent**: entry point and final checkpoint. Routes the task through the workflow and decides when the work is complete.
+- **Context Agent**: inspects the user request and available codebase, then constructs a step-by-step plan.
+- **Reviewer Agent**: pauses workflow by calling LangGraph `interrupt()` and waits for human feedback to resume.
+- **Code Agent**: generates the actual code artifacts for the current plan and writes multi-file output.
+- **Debug Agent**: validates generated files for syntax errors and routes failures back into the workflow.
+
+## Running the workflow
+
+1. Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+2. Create a `.env` file in the project root if you want to configure the LLM provider and API keys from a file.
+
+Example `.env` content:
+
+```bash
+OPENAI_API_KEY=sk-...
+LANGGRAPH_PROVIDER=openai
+LANGGRAPH_MODEL=gpt-4o-mini
+```
+
+If you prefer, start from `.env.example` and rename it to `.env`.
+
+3. Run the workflow:
+
+```bash
+python langgraph_orchestrator.py --task "Implement a LangGraph orchestrator" --repo .
+```
+
+4. When prompted by the Reviewer Agent, approve the plan and generated artifacts or request revisions.
+
+For automated runs, use:
+
+```bash
+python langgraph_orchestrator.py --task "Implement a LangGraph orchestrator" --repo . --auto-approve
+```
+
+You can override or bypass `.env` variables with command-line flags:
+
+```bash
+python langgraph_orchestrator.py --env-file .env --provider openai --model gpt-4o-mini --openai-key sk-...
+```
+
+## Output
+
+Generated artifacts are written to the `generated/` directory.
+
+## Packaging
+
+This project can be built as a Python package and installed locally.
+
+1. Install build tools:
+
+```powershell
+python -m pip install --upgrade build
+```
+
+2. Build the package:
+
+```powershell
+python -m build
+```
+
+3. Install the generated wheel:
+
+```powershell
+pip install dist\langgraph_orchestrator-0.1.0-py3-none-any.whl
+```
+
+4. Run the installed CLI:
+
+```powershell
+langgraph-orchestrator --task "Implement a LangGraph orchestrator" --repo . --auto-approve
+```
+
+## Deployment
+
+This is a plain Python package and can be deployed wherever a Python runtime is available.
+
+- For a local server or VM: clone the repository, create a virtual environment, install the package, configure `.env`, then run `langgraph-orchestrator`.
+- For Docker: package the repo into an image, copy `.env` or set environment variables at runtime, and run the CLI as the container entrypoint.
+- For cloud VMs / containers: use the same approach, and make sure your LLM provider credentials are available as environment variables or via the `.env` file.
+
+Example deployment workflow:
+
+1. Clone the repo on the target machine.
+2. Create a virtual environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+3. Install the package locally:
+
+```powershell
+pip install .
+```
+
+4. Create `.env` with keys and provider settings.
+5. Run the orchestrator:
+
+```powershell
+langgraph-orchestrator --task "Build the workflow" --repo . --auto-approve
+```
