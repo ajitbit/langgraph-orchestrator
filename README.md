@@ -2,6 +2,11 @@
 
 This repository contains a LangGraph implementation of the requested multi-agent orchestration architecture.
 
+## Documentation
+
+- [Architect-level interview guide](docs/ARCHITECTURE_INTERVIEW.md)
+- [Developer-level implementation guide](docs/DEVELOPER_GUIDE.md)
+
 Agents are implemented as standalone packages under `agents/`:
 
 - **Orchestrator Agent**: entry point and final checkpoint. Routes the task through the workflow and decides when the work is complete.
